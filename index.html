@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheAppleBook</title>
+
+<style>
+:root {
+    --main: #641b2b;
+    --dark: #42101c;
+    --light: #f4e8eb;
+    --background: #e8e1e2;
+    --panel: #ffffff;
+    --text: #292929;
+    --border: #d5c4c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+header {
+    height: 75px;
+    background: var(--main);
+    border-bottom: 5px solid var(--dark);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1450px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: #e8bac5;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-right button {
+    background: var(--dark);
+    border: 1px solid #a45b6c;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1450px;
+    margin: 25px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 250px minmax(400px, 1fr) 300px;
+    gap: 20px;
+}
+
+.box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.box-title {
+    background: var(--main);
+    color: white;
+    padding: 13px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.content {
+    padding: 16px;
+}
+
+a {
+    color: var(--main);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+}
+
+.primary {
+    background: var(--main);
+    color: white;
+    padding: 10px 16px;
+}
+
+.primary:hover {
+    background: #873247;
+}
+
+.menu-item {
+    display: block;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: var(--light);
+}
+
+.menu-item.active {
+    background: var(--light);
+    border-left: 4px solid var(--main);
+    font-weight: bold;
+}
+
+.profile-cover {
+    height: 110px;
+    background: linear-gradient(120deg, #42101c, #96384f);
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--main);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    border: 5px solid white;
+    margin: -45px auto 10px;
+    position: relative;
+}
+
+.profile-name {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.ceo {
+    display: inline-block;
+    background: #762538;
+    color: white;
+    font-size: 10px;
+    padding: 4px 7px;
+    border-radius: 3px;
+    margin-left: 5px;
+    vertical-align: middle;
+    letter-spacing: 1px;
+}
+
+.profile-description {
+    text-align: center;
+    color: #888;
+    margin: 8px 0 15px;
+}
+
+textarea, input, select {
+    font-family: Arial;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+.post {
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.small-avatar {
+    width: 42px;
+    height: 42px;
+    background: var(--light);
+    color: var(--main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.post-name {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.post-date {
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.post-text {
+    margin: 17px 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-actions {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    gap: 20px;
+}
+
+.post-actions button {
+    color: var(--main);
+    background: none;
+    font-weight: bold;
+}
+
+.post-actions button:hover {
+    text-decoration: underline;
+}
+
+.friend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.friend-avatar {
+    width: 38px;
+    height: 38px;
+    background: var(--light);
+    color: var(--main);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.setting-row {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-row label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.setting-row input,
+.setting-row select {
+    width: 100%;
+}
+
+.chat-messages {
+    height: 350px;
+    overflow-y: auto;
+    padding: 15px;
+    background: var(--light);
+}
+
+.message {
+    background: var(--panel);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.message-name {
+    color: var(--main);
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.message-input {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+}
+
+.message-input input {
+    flex: 1;
+    min-width: 0;
+}
+
+.badge {
+    background: #a53b52;
+    color: white;
+    padding: 3px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #42101c, #8d344b);
+    color: white;
+    padding: 35px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-top: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+}
+
+.dark {
+    --background: #181416;
+    --panel: #292125;
+    --text: #f1e9ec;
+    --border: #49353c;
+    --light: #382a30;
+}
+
+.blue {
+    --main: #244c82;
+    --dark: #152c4b;
+    --light: #e5edf8;
+}
+
+.green {
+    --main: #315d43;
+    --dark: #183a27;
+    --light: #e3eee6;
+}
+
+@media(max-width: 1000px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        padding: 0 10px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <div class="logo">
+            The<span>Apple</span>Book
+        </div>
+
+        <div class="header-right">
+            <span>🍎</span>
+            <button onclick="showPage('notifications')">
+                Notifications <span class="badge">3</span>
+            </button>
+            <button onclick="showPage('settings')">
+                ⚙ Settings
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<div class="container">
+
+<!-- LEFT SIDEBAR -->
+
+<aside>
+
+    <div class="box">
+
+        <div class="profile-cover"></div>
+
+        <div class="content">
+
+            <div class="avatar">V</div>
+
+            <div class="profile-name">
+                Viktor Serbin
+                <span class="ceo">CEO</span>
+            </div>
+
+            <div class="profile-description">
+                Founder of TheAppleBook 🍎
+            </div>
+
+            <div class="stat">
+                <span>Friends</span>
+                <b id="friendCount">3</b>
+            </div>
+
+            <div class="stat">
+                <span>Posts</span>
+                <b id="postCount">0</b>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="box-title">Navigation</div>
+
+        <div class="menu-item active" onclick="showPage('home',this)">
+            🏠 Home
+        </div>
+
+        <div class="menu-item" onclick="showPage('profile',this)">
+            👤 My Profile
+        </div>
+
+        <div class="menu-item" onclick="showPage('friends',this)">
+            👥 Friends
+        </div>
+
+        <div class="menu-item" onclick="showPage('chat',this)">
+            💬 Messages
+        </div>
+
+        <div class="menu-item" onclick="showPage('notifications',this)">
+            🔔 Notifications
+        </div>
+
+        <div class="menu-item" onclick="showPage('settings',this)">
+            ⚙ Settings
+        </div>
+
+        <div class="menu-item" onclick="showPage('about',this)">
+            🍎 About
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+    <div class="welcome">
+        <h1>Welcome to TheAppleBook.</h1>
+
+        <p>
+            Your friends. Your world. Your memories.
+        </p>
+
+        <small>
+            November 22, 2026 · Version 2.0
+        </small>
+    </div>
+
+    <div class="box">
+
+        <div class="box-title">
+            Create a Post
+        </div>
+
+        <div class="content">
+
+            <textarea id="postInput"
+            rows="4"
+            placeholder="What's on your mind, Viktor?"></textarea>
+
+            <br><br>
+
+            <button class="primary" onclick="addPost()">
+                Publish Post
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="box-title">
+            News Feed
+        </div>
+
+        <div id="feed">
+
+            <div class="post">
+
+                <div class="post-header">
+
+                    <div class="small-avatar">A</div>
+
+                    <div>
+                        <div class="post-name">TheAppleBook</div>
+                        <div class="post-date">November 22, 2026</div>
+                    </div>
+
+                </div>
+
+                <div class="post-text">
+Welcome to TheAppleBook!
+
+A social network inspired by the classic internet era.
+
+Founded by Viktor Serbin.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+
+    <div class="box">
+
+        <div class="box-title">
+            My Profile
+        </div>
+
+        <div class="content">
+
+            <div class="avatar">V</div>
+
+            <h2 style="text-align:center">
+                Viktor Serbin
+                <span class="ceo">CEO</span>
+            </h2>
+
+            <p style="text-align:center;color:#999">
+                Founder & Chief Executive Officer
+            </p>
+
+            <hr>
+
+            <h3>Information</h3>
+
+            <p><b>Name:</b> Viktor Serbin</p>
+            <p><b>Position:</b> CEO</p>
+            <p><b>Website:</b> TheAppleBook</p>
+            <p><b>Joined:</b> November 22, 2026</p>
+            <p><b>Status:</b> Administrator</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FRIENDS -->
+
+<section class="page" id="friends">
+
+    <div class="box">
+
+        <div class="box-title">
+            My Friends
+        </div>
+
+        <div class="content">
+
+            <div class="friend">
+                <div class="friend-avatar">A</div>
+                Alex Morgan
+                <span class="badge">Online</span>
+            </div>
+
+            <div class="friend">
+                <div class="friend-avatar">D</div>
+                Daniel Smith
+            </div>
+
+            <div class="friend">
+                <div class="friend-avatar">M</div>
+                Michael Brown
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHAT -->
+
+<section class="page" id="chat">
+
+    <div class="box">
+
+        <div class="box-title">
+            💬 TheAppleBook Global Chat
+        </div>
+
+        <div class="content">
+            <p>
+                Welcome to the official community chat.
+            </p>
+            <p>
+                Messages from the founder display the CEO badge.
+            </p>
+        </div>
+
+        <div class="chat-messages" id="messages">
+
+            <div class="message">
+
+                <div class="message-name">
+                    TheAppleBook
+                    <span class="ceo">SYSTEM</span>
+                </div>
+
+                Welcome to the global chat!
+
+            </div>
+
+            <div class="message">
+
+                <div class="message-name">
+                    Viktor Serbin
+                    <span class="ceo">CEO</span>
+                </div>
+
+                Hello everyone! Welcome to TheAppleBook.
+
+            </div>
+
+        </div>
+
+        <div class="message-input">
+
+            <input
+                id="chatInput"
+                type="text"
+                placeholder="Write a message..."
+                onkeydown="if(event.key==='Enter')sendMessage()"
+            >
+
+            <button class="primary" onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NOTIFICATIONS -->
+
+<section class="page" id="notifications">
+
+    <div class="box">
+
+        <div class="box-title">
+            🔔 Notifications
+        </div>
+
+        <div class="content">
+
+            <p>🍎 Welcome to TheAppleBook!</p>
+
+            <hr>
+
+            <p>👥 You have 3 suggested friends.</p>
+
+            <hr>
+
+            <p>⚙ Your profile is ready.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+    <div class="box">
+
+        <div class="box-title">
+            ⚙ Account Settings
+        </div>
+
+        <div class="content">
+
+            <h3>General</h3>
+
+            <div class="setting-row">
+
+                <label>Display Name</label>
+
+                <input id="username" value="Viktor Serbin">
+
+            </div>
+
+            <div class="setting-row">
+
+                <label>About Me</label>
+
+                <input id="aboutMe"
+                value="Founder of TheAppleBook">
+
+            </div>
+
+            <div class="setting-row">
+
+                <label>Profile Visibility</label>
+
+                <select id="visibility">
+                    <option>Public</option>
+                    <option>Friends Only</option>
+                    <option>Private</option>
+                </select>
+
+            </div>
+
+            <h3>Appearance</h3>
+
+            <div class="setting-row">
+
+                <label>Website Theme</label>
+
+                <select id="theme" onchange="changeTheme()">
+
+                    <option value="wine">Classic Burgundy</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="blue">Classic Blue</option>
+                    <option value="green">Forest Green</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting-row">
+
+                <label>Font Size</label>
+
+                <select id="fontSize" onchange="changeFont()">
+                    <option value="14px">Normal</option>
+                    <option value="16px">Large</option>
+                    <option value="18px">Extra Large</option>
+                </select>
+
+            </div>
+
+            <h3>Notifications</h3>
+
+            <div class="setting-row">
+
+                <label>
+                    <input type="checkbox" id="notificationsEnabled" checked>
+                    Enable Notifications
+                </label>
+
+            </div>
+
+            <br>
+
+            <button class="primary" onclick="saveSettings()">
+                Save Changes
+            </button>
+
+            <button class="primary" onclick="resetSettings()">
+                Reset Settings
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+    <div class="box">
+
+        <div class="box-title">
+            About TheAppleBook
+        </div>
+
+        <div class="content">
+
+            <h1>🍎 TheAppleBook</h1>
+
+            <h3>A different kind of social network.</h3>
+
+            <p>
+                TheAppleBook is a social networking project
+                inspired by the original Facebook.
+            </p>
+
+            <hr>
+
+            <p><b>Founder:</b> Viktor Serbin</p>
+
+            <p><b>Position:</b> CEO</p>
+
+            <p><b>Founded:</b> November 22, 2026</p>
+
+            <p><b>Version:</b> 2.0</p>
+
+            <p><b>Design:</b> Classic Burgundy</p>
+
+            <p><b>Platform:</b> TheAppleBook</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- RIGHT SIDEBAR -->
+
+<aside>
+
+    <div class="box">
+
+        <div class="box-title">
+            Website Statistics
+        </div>
+
+        <div class="content">
+
+            <div class="stat">
+                Members <b>4</b>
+            </div>
+
+            <div class="stat">
+                Online <b>1</b>
+            </div>
+
+            <div class="stat">
+                Version <b>2.0</b>
+            </div>
+
+            <div class="stat">
+                Founded <b>2026</b>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="box-title">
+            People You May Know
+        </div>
+
+        <div class="content">
+
+            <div class="friend">
+                <div class="friend-avatar">A</div>
+                Alex Morgan
+            </div>
+
+            <div class="friend">
+                <div class="friend-avatar">D</div>
+                Daniel Smith
+            </div>
+
+            <div class="friend">
+                <div class="friend-avatar">M</div>
+                Michael Brown
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="box">
+
+        <div class="box-title">
+            Official Information
+        </div>
+
+        <div class="content">
+
+            <p>🍎 TheAppleBook</p>
+
+            <p>CEO: Viktor Serbin</p>
+
+            <p>All rights reserved.</p>
+
+            <p>© 2026 TheAppleBook</p>
+
+        </div>
+
+    </div>
+
+</aside>
+
+</div>
+
+
+<footer>
+    TheAppleBook © 2026 · Founded by Viktor Serbin · Version 2.0
+</footer>
+
+
+<script>
+
+// NAVIGATION
+
+function showPage(id, element) {
+
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu-item').forEach(m => {
+        m.classList.remove('active');
+    });
+
+    if(element) element.classList.add('active');
+
+    window.scrollTo(0,0);
+}
+
+
+// POSTS
+
+let posts = JSON.parse(localStorage.getItem('applePosts') || '[]');
+
+function renderPosts() {
+
+    const feed = document.getElementById('feed');
+
+    feed.innerHTML = '';
+
+    posts.forEach((post,index) => {
+
+        const div = document.createElement('div');
+        div.className = 'post';
+
+        const head = document.createElement('div');
+        head.className = 'post-header';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'small-avatar';
+        avatar.textContent = 'V';
+
+        const info = document.createElement('div');
+
+        const name = document.createElement('div');
+        name.className = 'post-name';
+        name.textContent = post.name + ' ';
+
+        const badge = document.createElement('span');
+        badge.className = 'ceo';
+        badge.textContent = 'CEO';
+
+        name.appendChild(badge);
+
+        const date = document.createElement('div');
+        date.className = 'post-date';
+        date.textContent = post.date;
+
+        info.append(name,date);
+        head.append(avatar,info);
+
+        const content = document.createElement('div');
+        content.className = 'post-text';
+        content.textContent = post.text;
+
+        const actions = document.createElement('div');
+        actions.className = 'post-actions';
+
+        const like = document.createElement('button');
+        like.textContent = '♥ Like (' + post.likes + ')';
+
+        like.onclick = () => {
+            posts[index].likes++;
+            savePosts();
+            renderPosts();
+        };
+
+        actions.append(like);
+
+        div.append(head,content,actions);
+        feed.appendChild(div);
+
+    });
+
+    document.getElementById('postCount').textContent =
+        posts.length;
+
+}
+
+function addPost() {
+
+    const input = document.getElementById('postInput');
+    const text = input.value.trim();
+
+    if(!text) return;
+
+    posts.unshift({
+
+        name: localStorage.getItem('appleName') || 'Viktor Serbin',
+        text: text,
+        date: new Date().toLocaleString(),
+        likes: 0
+
+    });
+
+    savePosts();
+
+    input.value = '';
+
+    renderPosts();
+
+}
+
+function savePosts() {
+
+    localStorage.setItem('applePosts',JSON.stringify(posts));
+
+}
+
+
+// CHAT
+
+let messages = JSON.parse(
+    localStorage.getItem('appleMessages') || '[]'
+);
+
+function renderMessages() {
+
+    const box = document.getElementById('messages');
+
+    box.innerHTML = '';
+
+    messages.forEach(msg => {
+
+        const div = document.createElement('div');
+        div.className = 'message';
+
+        const name = document.createElement('div');
+        name.className = 'message-name';
+        name.textContent = msg.name + ' ';
+
+        const badge = document.createElement('span');
+        badge.className = 'ceo';
+        badge.textContent = msg.role;
+
+        name.appendChild(badge);
+
+        const text = document.createElement('div');
+        text.textContent = msg.text;
+
+        const date = document.createElement('small');
+        date.style.color = '#999';
+        date.textContent = msg.date;
+
+        div.append(name,text,date);
+        box.appendChild(div);
+
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+}
+
+function sendMessage() {
+
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+
+    if(!text) return;
+
+    messages.push({
+
+        name: localStorage.getItem('appleName') || 'Viktor Serbin',
+        role: 'CEO',
+        text: text,
+        date: new Date().toLocaleTimeString()
+
+    });
+
+    localStorage.setItem(
+        'appleMessages',
+        JSON.stringify(messages)
+    );
+
+    input.value = '';
+
+    renderMessages();
+
+}
+
+
+// SETTINGS
+
+function changeTheme() {
+
+    const theme = document.getElementById('theme').value;
+
+    document.body.classList.remove('dark','blue','green');
+
+    if(theme === 'dark') {
+        document.body.classList.add('dark');
+    }
+
+    if(theme === 'blue') {
+        document.body.classList.add('blue');
+    }
+
+    if(theme === 'green') {
+        document.body.classList.add('green');
+    }
+
+}
+
+function changeFont() {
+
+    document.body.style.fontSize =
+        document.getElementById('fontSize').value;
+
+}
+
+function saveSettings() {
+
+    const name = document.getElementById('username').value;
+
+    localStorage.setItem('appleName',name);
+
+    localStorage.setItem(
+        'appleAbout',
+        document.getElementById('aboutMe').value
+    );
+
+    localStorage.setItem(
+        'appleVisibility',
+        document.getElementById('visibility').value
+    );
+
+    localStorage.setItem(
+        'appleTheme',
+        document.getElementById('theme').value
+    );
+
+    localStorage.setItem(
+        'appleFont',
+        document.getElementById('fontSize').value
+    );
+
+    localStorage.setItem(
+        'appleNotifications',
+        document.getElementById('notificationsEnabled').checked
+    );
+
+    alert('Settings saved successfully!');
+
+}
+
+function resetSettings() {
+
+    if(!confirm('Reset all settings?')) return;
+
+    localStorage.removeItem('appleTheme');
+    localStorage.removeItem('appleFont');
+
+    location.reload();
+
+}
+
+
+// LOAD SETTINGS
+
+function loadSettings() {
+
+    const name = localStorage.getItem('appleName');
+
+    if(name) {
+        document.getElementById('username').value = name;
+    }
+
+    const about = localStorage.getItem('appleAbout');
+
+    if(about) {
+        document.getElementById('aboutMe').value = about;
+    }
+
+    const theme = localStorage.getItem('appleTheme');
+
+    if(theme) {
+        document.getElementById('theme').value = theme;
+        changeTheme();
+    }
+
+    const font = localStorage.getItem('appleFont');
+
+    if(font) {
+        document.getElementById('fontSize').value = font;
+        changeFont();
+    }
+
+    const visibility = localStorage.getItem('appleVisibility');
+
+    if(visibility) {
+        document.getElementById('visibility').value = visibility;
+    }
+
+    const notifications = localStorage.getItem('appleNotifications');
+
+    if(notifications !== null) {
+        document.getElementById('notificationsEnabled').checked =
+            notifications === 'true';
+    }
+
+}
+
+
+// INITIALIZATION
+
+loadSettings();
+renderPosts();
+renderMessages();
+
+</script>
+
+</body>
+</html>
