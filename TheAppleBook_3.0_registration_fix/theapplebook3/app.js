@@ -1,8 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 /*
-  ВСТАВЬ СЮДА Project URL и Publishable key из Supabase → Project Settings → API.
-  Никогда не вставляй сюда secret/service_role key.
+  sb_publishable_lFS_t4TXz7-P2a6Ioe-zcg_I6kCV5hq
 */
 const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY";
